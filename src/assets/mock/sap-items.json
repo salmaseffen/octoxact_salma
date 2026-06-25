@@ -1,0 +1,48 @@
+{
+
+  "value": [
+
+    { "ItemCode": "I00001", "ItemName": "Tube acier galvanisé DN32", "QuantityOnStock": 93, "site": "Tunis", "zone": "Zone A", "warehouse": "ENT-01", "user": "Salma Seffen"},
+
+    { "ItemCode": "I00002", "ItemName": "Tube PVC pression DN40", "QuantityOnStock": 98, "site": "Sousse", "zone": "Zone C", "warehouse": "ENT-03", "user": "Ahmed Trabelsi", "category": "Tubes" },
+
+    { "ItemCode": "I00003", "ItemName": "Tube cuivre recuit 22mm", "QuantityOnStock": 101, "site": "Tunis", "zone": "Zone B", "warehouse": "ENT-02", "user": "Salma Seffen", "category": "Tubes" },
+
+    { "ItemCode": "I00004", "ItemName": "Coude 90° PVC DN50", "QuantityOnStock": 121, "site": "Sfax", "zone": "Zone A", "warehouse": "ENT-03", "user": "Mohamed Baccar", "category": "Raccords" },
+
+    { "ItemCode": "I00005", "ItemName": "Bride acier DN100", "QuantityOnStock": 160, "site": "Sousse", "zone": "Zone C", "warehouse": "ENT-04", "user": "Ahmed Trabelsi", "category": "Brides" },
+
+    { "ItemCode": "I00006", "ItemName": "Raccord union inox 1''", "QuantityOnStock": 170, "site": "Tunis", "zone": "Zone C", "warehouse": "ENT-03", "user": "Yasmine Ben Ali", "category": "Raccords" },
+
+    { "ItemCode": "I00007", "ItemName": "Vanne à boisseau sphérique", "QuantityOnStock": 184, "site": "Sfax", "zone": "Zone B", "warehouse": "ENT-02", "user": "Salma Seffen", "category": "Vannes" },
+
+    { "ItemCode": "I00008", "ItemName": "Joint EPDM DN80", "QuantityOnStock": 192, "site": "Sousse", "zone": "Zone A", "warehouse": "ENT-01", "user": "Mohamed Baccar", "category": "Joints" },
+
+    { "ItemCode": "I00009", "ItemName": "Réducteur concentrique DN100/80", "QuantityOnStock": 200, "site": "Tunis", "zone": "Zone A", "warehouse": "ENT-04", "user": "Ahmed Trabelsi", "category": "Raccords" },
+
+    { "ItemCode": "I00010", "ItemName": "Collier de fixation inox", "QuantityOnStock": 262, "site": "Sfax", "zone": "Zone C", "warehouse": "ENT-02", "user": "Yasmine Ben Ali", "category": "Fixations" },
+
+    { "ItemCode": "I00011", "ItemName": "Tube PEHD DN63", "QuantityOnStock": 301, "site": "Sousse", "zone": "Zone B", "warehouse": "ENT-03", "user": "Salma Seffen", "category": "Tubes" },
+
+    { "ItemCode": "I00012", "ItemName": "Bride aluminium DN80", "QuantityOnStock": 135, "site": "Tunis", "zone": "Zone B", "warehouse": "ENT-04", "user": "Mohamed Baccar", "category": "Brides" },
+
+    { "ItemCode": "I00013", "ItemName": "Vanne papillon 100mm", "QuantityOnStock": 112, "site": "Sfax", "zone": "Zone C", "warehouse": "ENT-01", "user": "Ahmed Trabelsi", "category": "Vannes" },
+
+    { "ItemCode": "I00014", "ItemName": "Support mural inox", "QuantityOnStock": 42, "site": "Sousse", "zone": "Zone A", "warehouse": "ENT-02", "user": "Yasmine Ben Ali", "category": "Fixations" },
+
+    { "ItemCode": "I00015", "ItemName": "Joint torique NBR 90x5", "QuantityOnStock": 220, "site": "Tunis", "zone": "Zone C", "warehouse": "ENT-01", "user": "Salma Seffen", "category": "Joints" },
+
+    { "ItemCode": "I00016", "ItemName": "Bague de centrage inox", "QuantityOnStock": 78, "site": "Sfax", "zone": "Zone B", "warehouse": "ENT-03", "user": "Mohamed Baccar", "category": "Accessoires" },
+
+    { "ItemCode": "I00017", "ItemName": "Collier serre-tube 12mm", "QuantityOnStock": 144, "site": "Sousse", "zone": "Zone A", "warehouse": "ENT-04", "user": "Ahmed Trabelsi", "category": "Fixations" },
+
+    { "ItemCode": "I00018", "ItemName": "Raccord coudé 45° acier", "QuantityOnStock": 132, "site": "Tunis", "zone": "Zone B", "warehouse": "ENT-02", "user": "Yasmine Ben Ali", "category": "Raccords" },
+
+    { "ItemCode": "I00019", "ItemName": "Tuyau PEHD 63mm", "QuantityOnStock": 210, "site": "Sfax", "zone": "Zone C", "warehouse": "ENT-01", "user": "Salma Seffen", "category": "Tubes" },
+
+    { "ItemCode": "I00020", "ItemName": "Bride acier inox 150mm", "QuantityOnStock": 98, "site": "Sousse", "zone": "Zone A", "warehouse": "ENT-03", "user": "Mohamed Baccar", "category": "Brides" }
+
+  ]
+
+}
+

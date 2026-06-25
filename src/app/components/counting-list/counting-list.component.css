@@ -1,0 +1,638 @@
+/* ==========================================================================
+   1. STRUCTURE ET DISPOSITION GLOBALE CÔTE À CÔTE
+   ========================================================================== */
+.menu-container {
+    display: flex;
+    flex-direction: row;
+    min-height: 100vh;
+    background-color: #f1f5f9;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.main-layout {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.content {
+    padding: 20px 20px;
+    max-width: 100%;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   1B. SIDEBAR — RÉDUITE À 160px
+   ========================================================================== */
+.sidebar {
+    width: 160px;
+    background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+    border-right: 1px solid #0f172a;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    box-sizing: border-box;
+    z-index: 1010;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.12);
+}
+
+.sidebar-brand {
+    height: 65px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-logo {
+    font-size: 1.2rem;
+    color: #38bdf8;
+}
+
+.sidebar-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 8px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    color: #cbd5e1;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.menu-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.active-link {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    border-left: 4px solid #38bdf8;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
+   2. BARRE D'OUTILS PRINCIPALE (APP BAR)
+   ========================================================================== */
+.app-bar {
+    background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+    color: #ffffff;
+    padding: 0 30px;
+    height: 65px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #0f172a;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.app-bar h2 {
+    font-weight: 600;
+    font-size: 1.15rem;
+    margin: 0;
+    color: #ffffff;
+    letter-spacing: 0.3px;
+}
+
+.logout-link {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    padding: 7px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+}
+
+.logout-link:hover {
+    background: #ffffff;
+    color: #0369a1;
+    border-color: #ffffff;
+}
+
+.upload_image {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    padding: 7px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+}
+
+.upload_image:hover {
+    background: #ffffff;
+    color: #036f14;
+    border-color: #ffffff;
+}
+
+/* ==========================================================================
+   3. INVENTORY CONTROL DASHBOARD (GRID & CARDS)
+   ========================================================================== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.1fr 1.1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.kpi-card-summary {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.kpi-box {
+    background: white;
+    padding: 18px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    border-left: 5px solid #0284c7;
+}
+
+.kpi-box h3 {
+    margin: 0 0 6px 0;
+    font-size: 0.8rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.kpi-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.box-anomalies { border-left-color: #ef4444; }
+.box-confidence { border-left-color: #10b981; }
+
+.text-danger { color: #ef4444; }
+.text-success { color: #10b981; }
+
+.chart-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-card h4 {
+    margin: 0 0 15px 0;
+    font-size: 0.95rem;
+    color: #334155;
+    font-weight: 600;
+}
+
+.chart-wrapper {
+    position: relative;
+    flex: 1;
+    min-height: 160px;
+}
+
+/* ==========================================================================
+   4. SECTION RECHERCHE ET CONFIGURATION
+   ========================================================================== */
+.search-section {
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 8px;
+    padding: 0 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    border: 1px solid #cbd5e1;
+    flex: 1;
+}
+
+.search-input {
+    width: 100%;
+    height: 45px;
+    border: none;
+    outline: none;
+    font-size: 0.95rem;
+    color: #0f172a;
+}
+
+/* ==========================================================================
+   4B. FILTER PANEL — REORGANISÉ EN 1 SEULE LIGNE DE 8 COLONNES
+   ========================================================================== */
+.filter-panel {
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+}
+
+.filter-row {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 12px;
+    align-items: end;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.filter-group label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #475569;
+    white-space: nowrap;
+}
+
+.form-control {
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: #0f172a;
+    background-color: #ffffff;
+    box-sizing: border-box;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+}
+
+.btn-reset {
+    width: 100%;
+    height: 38px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.82rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-reset:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+}
+
+/* ==========================================================================
+   5. TABLEAU DE DONNÉES INDUSTRIALISÉ (SAP STYLE)
+   ========================================================================== */
+.table-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    overflow-x: auto;
+    margin-bottom: 30px;
+}
+
+.table-header-title {
+    padding: 20px 25px;
+    border-bottom: 1px solid #e2e8f0;
+    background-color: #fff;
+}
+
+.table-header-title h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.sap-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+}
+
+.sap-table th {
+    background-color: #f8fafc;
+    color: #475569;
+    text-transform: uppercase;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 11px 12px;
+    border-bottom: 2px solid #e2e8f0;
+    text-align: left;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.sap-table tr:hover {
+    background-color: #f1f5f9;
+}
+
+.sap-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+    font-size: 0.83rem;
+    color: #334155;
+    white-space: nowrap;
+}
+
+.doc-num {
+    font-weight: 600;
+    color: #0284c7;
+}
+
+.confidence-text {
+    font-weight: 600;
+    background: #f1f5f9;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   6. ÉLÉMENTS OCTOXACT (PREUVES ET ÉCARTS METIER)
+   ========================================================================== */
+.img-preview-small {
+    width: 45px;
+    height: 45px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    object-fit: cover;
+    cursor: zoom-in;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.img-preview-small:hover {
+    transform: none;
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.tooltip-container {
+    position: relative;
+    display: inline-block;
+}
+
+.empty-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #f8fafc, #eef2f7);
+    border: 1px dashed #e2e8f0;
+}
+
+.tooltip-text {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%) translateY(8px) scale(0.95);
+    bottom: calc(100% + 8px);
+    background: #0f172a;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    box-shadow: 0 6px 18px rgba(2,6,23,0.3);
+}
+
+.tooltip-container:hover .tooltip-text,
+.tooltip-container:focus-within .tooltip-text {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.upload-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 12px;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    white-space: nowrap;
+}
+
+.upload-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    transform: translateY(-1px);
+}
+
+.upload-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.upload-icon {
+    font-size: 1rem;
+}
+
+.upload-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.3px;
+}
+
+.modal-panel {
+    width: min(92vw, 820px);
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+}
+
+.modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.modal-header h2 { margin:0; font-size:1.05rem; }
+.close-button { border:none; background:transparent; font-size:1.5rem; cursor:pointer; }
+.modal-body { padding:0.5rem 0; }
+.modal-footer { display:flex; justify-content:flex-end; gap:0.75rem; margin-top:1rem; }
+
+.gap-alert   { color: #ef4444; font-weight: 700; }
+.gap-success { color: #10b981; font-weight: 700; }
+.gap-none    { color: #94a3b8; font-style: italic; }
+
+/* ==========================================================================
+   7. BADGES DE STATUTS WORKFLOW
+   ========================================================================== */
+.badge {
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.badge-new    { background: #e0f2fe; color: #0284c7; }
+.badge-review { background: #fef3c7; color: #d97706; }
+.badge-closed { background: #d1fae5; color: #059669; }
+.badge-open   { background: #fee2e2; color: #dc2626; }
+
+/* ==========================================================================
+   8. BOUTONS D'ACTIONS
+   ========================================================================== */
+.btn-action {
+    border: none;
+    border-radius: 6px;
+    padding: 11px 22px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-ngsign          { background-color: #0284c7; color: white; }
+.btn-ngsign:hover    { background-color: #0369a1; }
+.btn-ngsign:disabled { background-color: #94a3b8; cursor: not-allowed; }
+
+.action-approve { color: #10b981; font-weight: 700; }
+.action-review { color: #f59e0b; font-weight: 700; }
+.action-reject  { color: #ef4444; font-weight: 700; }
+
+.bulk-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+.btn-refresh-small {
+    cursor: pointer;
+    border: 1px solid #e2e8f0;
+    background: white;
+    font-size: 0.9rem;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.btn-refresh-small:hover {
+    background-color: #f1f5f9;
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   9. BARRE ACTION FLOTTANTE — CACHÉE
+   ========================================================================== */
+.bulk-footer-bar {
+    display: none;
+}
+
+/* ==========================================================================
+   10. ANIMATIONS ET ADAPTATION ÉCRANS
+   ========================================================================== */
+@keyframes slideUp {
+    from { bottom: -100px; opacity: 0; }
+    to   { bottom: 30px;   opacity: 1; }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top: 3px solid #ffffff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    .kpi-card-summary {
+        flex-direction: row;
+    }
+    .kpi-box { flex: 1; }
+    .filter-row {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .menu-container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    .filter-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

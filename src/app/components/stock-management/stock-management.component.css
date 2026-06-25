@@ -1,0 +1,330 @@
+/* ==========================================================================
+   1. STRUCTURE ET DISPOSITION GLOBALE CÔTE À CÔTE
+   ========================================================================== */
+.management-container {
+    padding: 25px 30px;
+    background-color: #f1f5f9; /* Gris-bleu très propre hérité du menu-container */
+    min-height: calc(100vh - 65px);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    max-width: 1400px; /* Aligné sur la zone de contenu principale */
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* En-tête : Titre à gauche, Actions à droite */
+.management-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.header-title h2 {
+    margin: 0;
+    color: #0f172a; /* Foncé pro et lisible */
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.header-title p {
+    margin: 6px 0 0 0;
+    color: #64748b;
+    font-size: 0.88rem;
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* ==========================================================================
+   2. PANNEAU DE FILTRES COMPACT (STYLE OCTOXACT)
+   ========================================================================== */
+.filters-panel {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    display: grid;
+    /* Priorité à la recherche globale (1.8fr) puis distribution équitable des filtres SAP */
+    grid-template-columns: 1.8fr 1.2fr 1.2fr 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+    align-items: flex-end;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.filter-group label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-control {
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #334155;
+    outline: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+    width: 100%;
+    background-color: #ffffff;
+}
+
+.form-control:focus {
+    border-color: #0369a1; /* Focus sur la couleur dominante du dégradé */
+    box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.15);
+}
+
+.form-control::placeholder {
+    color: #94a3b8;
+    font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   3. TABLEAU DE DONNÉES INDUSTRIALISÉ (SAP BUSINESS ONE STYLE)
+   ========================================================================== */
+.table-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    margin-bottom: 40px;
+}
+
+.table-summary-bar {
+    padding: 16px 20px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.9rem;
+    color: #334155;
+}
+
+.management-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.management-table th {
+    background-color: #f8fafc;
+    color: #475569;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 16px 20px;
+    border-bottom: 2px solid #e2e8f0;
+    text-align: left;
+    letter-spacing: 0.5px;
+}
+
+.management-table td {
+    padding: 15px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+    font-size: 0.9rem;
+    color: #334155;
+}
+
+/* Hover & Ligne sélectionnée (item.isCounting) */
+.sap-table tr:hover, 
+.management-table tr:hover {
+    background-color: #f1f5f9;
+}
+
+.management-table tr.row-selected {
+    background-color: #f0f7ff; /* Teinte bleutée subtile pour l'état actif */
+}
+
+/* Typographies spécifiques SAP HANA / Service Layer */
+.sap-code {
+    color: #0284c7; /* Reprise de la couleur des documents .doc-num */
+    font-weight: 600;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.font-bold {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* Badge de l'entrepôt SAP */
+.whs-badge {
+    background: #f1f5f9;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+}
+
+/* ==========================================================================
+   4. BOUTONS ACTION ET WORKFLOW INTERACTIF
+   ========================================================================== */
+.btn-primary, .btn-secondary {
+    border: none;
+    border-radius: 8px;
+    padding: 0 20px;
+    height: 40px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+/* Bouton primaire avec le dégradé Corporate Intense Blue-Teal */
+.btn-primary {
+    background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+.btn-primary:hover:not(:disabled) {
+    opacity: 0.95;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
+}
+
+/* Bouton secondaire vitreux discret */
+.btn-secondary {
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #f8fafc;
+    border-color: #94a3b8;
+}
+
+.btn-primary:disabled, .btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.btn-primary .icon, .btn-secondary .icon {
+    font-size: 1rem;
+}
+
+/* Checkbox au look SAP standard */
+.sap-checkbox {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #0369a1;
+    margin: 0;
+    vertical-align: middle;
+}
+
+/* Badges de Statut Document (Planifié IA vs Synchronisé) */
+.status-indicator {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-block;
+    letter-spacing: 0.3px;
+}
+
+.status-planned {
+    background: #e0f2fe; /* Badge bleu clair / New workflow */
+    color: #0284c7;
+    border: 1px solid #bae6fd;
+}
+
+.status-idle {
+    background: #d1fae5; /* Badge vert / Closed - Synchronised workflow */
+    color: #059669;
+    border: 1px solid #a7f3d0;
+}
+
+/* ==========================================================================
+   5. ÉTATS DE CHARGEMENT SERVICE LAYER ET MESSAGES VIDES
+   ========================================================================== */
+.loading-overlay {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.loading-overlay p {
+    margin: 15px 0 0 0;
+    color: #475569;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.spinner-blue {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(3, 105, 161, 0.1);
+    border-top: 3px solid #0369a1;
+    border-radius: 50%;
+    animation: spin 0.85s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.empty-table-message {
+    text-align: center;
+    padding: 50px !important;
+    color: #64748b;
+    font-style: italic;
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   6. CAPACITÉS ADAPTATIVES (RESPONSIVE)
+   ========================================================================== */
+@media (max-width: 1200px) {
+    .filters-panel {
+        grid-template-columns: 1.5fr 1fr 1fr; /* Bascule sur 3 colonnes si l'écran rétrécit */
+    }
+}
+
+@media (max-width: 768px) {
+    .management-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+    .header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .filters-panel {
+        grid-template-columns: 1fr; /* Passage sur une seule colonne sur mobile */
+        padding: 15px;
+    }
+}

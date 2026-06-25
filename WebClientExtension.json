@@ -1,0 +1,11 @@
+{
+  "tiles": [
+    {
+      "text": "OctoXact Salma",
+      "icon": "sap-icon://inventory",
+      "url": "index.html",
+      "subtitle": "Validation de comptage",
+      "size": "1x1"
+    }
+  ]
+}

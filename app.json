@@ -1,0 +1,8 @@
+{
+  "applications": [
+    {
+      "name": "octoxact.salma.app",
+      "path": "index.html"
+    }
+  ]
+}

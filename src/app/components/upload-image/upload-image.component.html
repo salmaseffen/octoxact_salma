@@ -1,0 +1,26 @@
+<div class="modal-backdrop" *ngIf="visible">
+	<div class="modal-panel">
+		<header class="modal-header">
+			<h2 *ngIf="!readonly">Importer une image</h2>
+			<h2 *ngIf="readonly">Preuve Visuelle</h2>
+			<button class="close-button" type="button" (click)="dismiss()">×</button>
+		</header>
+
+		<div class="modal-body">
+			<ng-container *ngIf="!readonly">
+				<p>Sélectionnez une image au format JPG, JPEG, PNG, GIF ou WEBP.</p>
+				<input type="file" [accept]="acceptedFormats" (change)="onFileChange($event)" />
+			</ng-container>
+
+			<div class="preview" *ngIf="previewUrl">
+				<h3 *ngIf="!readonly">Aperçu</h3>
+				<img [src]="previewUrl" alt="Aperçu de l'image" />
+			</div>
+		</div>
+
+		<footer class="modal-footer">
+			<button class="btn-cancel" type="button" (click)="dismiss()">{{ readonly ? 'Fermer' : 'Annuler' }}</button>
+			<button *ngIf="!readonly" class="btn-submit" type="button" [disabled]="!selectedFile" (click)="submit()">Importer</button>
+		</footer>
+	</div>
+</div>

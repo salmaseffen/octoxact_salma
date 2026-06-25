@@ -1,0 +1,66 @@
+<div class="login-wrapper">
+  <div class="brand-panel">
+    <div class="overlay"></div>
+    <div class="brand-content">
+      <div class="logo-area">
+        <span class="brand-title">Octo<span class="highlight">Xact</span></span>
+      </div>
+      
+      <h1 class="main-catchphrase">
+        Donnez à votre ERP <br>
+        des <span class="text-accent">yeux</span> et un <span class="text-accent">cerveau</span>.
+      </h1>
+      
+      <p class="brand-description">
+        Propulsé par l'IA d'Octomiro. Automatisez vos comptages de stock en temps réel, 
+        détectez les anomalies instantanément sur le terrain et mettez à jour votre 
+        SAP Service Layer sans aucune saisie manuelle.
+      </p>
+
+      <div class="trust-badge">
+        <span class="badge-dot"></span> Intégration Certifiée SAP Business One
+      </div>
+    </div>
+  </div>
+
+  <div class="login-panel">
+    <div class="login-card">
+      
+      <div class="sap-logo-top">
+        <img src="sap-logo.png" alt="SAP Business One">
+      </div>
+
+      <div class="form-header">
+        <h2>Connexion</h2>
+        <p class="subtitle">Accédez à votre espace de contrôle industriel</p>
+      </div>
+      
+      <div class="input-group">
+        <label>Base de données SAP</label>
+        <input type="text" [(ngModel)]="loginData.CompanyDB" placeholder="Ex: SMTT_TEST">
+      </div>
+
+      <div class="input-group">
+        <label>Identifiant</label>
+        <input type="text" [(ngModel)]="loginData.UserName" placeholder="Nom d'utilisateur">
+      </div>
+
+      <div class="input-group">
+        <label>Mot de passe</label>
+        <input type="password" [(ngModel)]="loginData.Password" placeholder="••••••••">
+      </div>
+
+      <div class="form-actions">
+        <span class="forgot-password">Mot de passe oublié ?</span>
+      </div>
+
+      <button class="btn-submit" (click)="onLogin()">
+        Se connecter 
+      </button>
+
+      <div class="form-footer">
+        <p>Plateforme sécurisée — Octomiro &copy; 2026</p>
+      </div>
+    </div>
+  </div>
+</div>

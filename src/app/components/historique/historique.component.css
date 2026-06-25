@@ -1,0 +1,328 @@
+/* ==========================================================================
+   1. STRUCTURE ET DISPOSITION GLOBALE CÔTE À CÔTE
+   ========================================================================== */
+.menu-container {
+    display: flex;
+    flex-direction: row;
+    min-height: 100vh;
+    background-color: #f1f5f9; /* Gris-bleu très propre */
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.main-layout {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.content {
+    padding: 20px 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   1B. SIDEBAR AVEC LE MÊME OMBRÉ BLEU (DEEP BLUE-TEAL GRADIENT)
+   ========================================================================== */
+.sidebar {
+    width: 250px;
+    background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%); 
+    border-right: 1px solid #0f172a;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    box-sizing: border-box;
+    z-index: 1010;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.12);
+}
+
+.sidebar-brand {
+    height: 65px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-logo {
+    font-size: 1.3rem;
+    color: #38bdf8; /* Bleu clair lumineux pour le logo */
+}
+
+.sidebar-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 12px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    color: #cbd5e1; /* Gris clair pour les éléments non sélectionnés */
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.menu-item:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* Effet frosted glass au survol */
+    color: #ffffff;
+}
+
+/* ÉLÉMENT SÉLECTIONNÉ : EFFET LUMINEUX SUR FOND SOMBRE */
+.active-link {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    border-left: 4px solid #38bdf8; /* Petite jauge bleu électrique */
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
+   2. BARRE D'OUTILS PRINCIPALE (APP BAR INTENSE BLUE-TEAL)
+   ========================================================================== */
+.app-bar {
+    background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+    color: #ffffff;            
+    padding: 0 30px;
+    height: 65px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #0f172a;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.app-bar h2 {
+    font-weight: 600;
+    font-size: 1.15rem;
+    margin: 0;
+    color: #ffffff;
+    letter-spacing: 0.3px;
+}
+
+.upload_image {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    padding: 7px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+}
+
+.upload_image:hover {
+    background: #ffffff;
+    color: #036f14;
+    border-color: #ffffff;
+}
+
+/* ==========================================================================
+   3. CONTENEUR PRINCIPAL DE TABLEAU (STYLE SAP INDUSTRIALISÉ)
+   ========================================================================== */
+.table-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    overflow: hidden;
+    margin-bottom: 60px; 
+}
+
+.table-header-title {
+    padding: 20px 25px;
+    border-bottom: 1px solid #e2e8f0;
+    background-color: #fff;
+}
+
+.table-header-title h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: #0f172a;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   4. HISTORIQUE PANEL & ACTIONS (ENTÊTE SECONDAIRE)
+   ========================================================================== */
+.historique-panel {
+    padding: 0;
+}
+
+.historique-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background-color: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.historique-header h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #475569;
+    font-weight: 600;
+}
+
+/* Bouton effacer basé sur le style épuré et destructif */
+.btn-clear {
+    border: 1px solid #cbd5e1;
+    background: white;
+    color: #64748b;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-clear:hover:not(:disabled) {
+    background-color: #fee2e2;
+    color: #ef4444;
+    border-color: #fca5a5;
+}
+
+.btn-clear:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #f1f5f9;
+}
+
+/* ==========================================================================
+   5. TABLEAU DE DONNÉES HISTORIQUE
+   ========================================================================== */
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.history-table th {
+    background-color: #f8fafc;
+    color: #475569;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 16px 20px;
+    border-bottom: 2px solid #e2e8f0;
+    text-align: left;
+    letter-spacing: 0.5px;
+}
+
+.history-table tr:hover {
+    background-color: #f1f5f9;
+}
+
+.history-table td {
+    padding: 15px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+    font-size: 0.9rem;
+    color: #334155;
+}
+
+/* Formatage spécifique aux colonnes métier */
+.item-code {
+    font-weight: 600;
+    color: #0284c7; /* Doc num style / bleu SAP */
+}
+
+.desc {
+    color: #64748b;
+    display: block;
+    margin-top: 2px;
+}
+
+.count {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+/* Style de confiance basé sur le confidence-text original */
+.history-table td:last-child {
+    font-weight: 600;
+    color: #334155;
+}
+
+/* ==========================================================================
+   6. ÉTATS VIDES & ANIMATIONS
+   ========================================================================== */
+.empty {
+    padding: 40px;
+    text-align: center;
+    color: #64748b;
+    font-size: 0.95rem;
+    background: #ffffff;
+    font-style: italic;
+}
+
+@keyframes spin { 
+    from { transform: rotate(0deg); } 
+    to { transform: rotate(360deg); } 
+}
+
+.spinner { 
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top: 3px solid #ffffff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* ==========================================================================
+   7. ADAPTATION ÉCRANS (RESPONSIVE)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .menu-container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    .content {
+        padding: 15px;
+    }
+    .historique-header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+    .actions {
+        width: 100%;
+    }
+    .btn-clear {
+        width: 100%;
+        text-align: center;
+    }
+}

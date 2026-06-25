@@ -1,0 +1,101 @@
+<div class="management-container">
+  <header class="management-header">
+    <div class="header-title">
+      <h2>OCTOXACT | Gestion des Stocks & Documents d'Inventaire</h2>
+      <p>Consultez l'état physique de SAP Business One et planifiez les sessions de comptage IA</p>
+    </div>
+    
+    <div class="header-actions">
+      <button class="btn-secondary" (click)="exportToExcel()" [disabled]="isLoading">
+        <span class="icon">📥</span> Export vers Excel
+      </button>
+      
+      <button class="btn-primary" (click)="creerDemandeComptage()" [disabled]="isLoading">
+        <span class="icon">➕</span> Créer une Demande de Comptage SAP
+      </button>
+    </div>
+  </header>
+
+  <section class="filters-panel">
+    <div class="filter-group search-flex">
+      <label for="search">Recherche globale</label>
+      <input type="text" id="search" [(ngModel)]="searchTerm" class="form-control" placeholder="Rechercher par Code Article, Description...">
+    </div>
+
+    <div class="filter-group">
+      <label for="warehouse">Entrepôt SAP</label>
+      <select id="warehouse" [(ngModel)]="selectedWarehouse" class="form-control">
+        <option value="">Tous les entrepôts</option>
+        <option *ngFor="let wh of warehouses" [value]="wh.whsCode">
+          {{ wh.whsCode }} - {{ wh.whsName }}
+        </option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="itemGroup">Groupe d'Articles</label>
+      <select id="itemGroup" [(ngModel)]="selectedGroup" class="form-control">
+        <option value="">Tous les groupes</option>
+        <option value="100">Articles Finis</option>
+        <option value="101">Matières Premières</option>
+        <option value="102">Emballages & Logistique</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="dateDebut">Date Début</label>
+      <input type="date" id="dateDebut" [(ngModel)]="startDate" class="form-control">
+    </div>
+
+    <div class="filter-group">
+      <label for="dateFin">Date Fin</label>
+      <input type="date" id="dateFin" [(ngModel)]="endDate" class="form-control">
+    </div>
+  </section>
+
+  <div class="loading-overlay" *ngIf="isLoading">
+    <div class="spinner-blue"></div>
+    <p>Communication avec le Service Layer de SAP Business One en cours...</p>
+  </div>
+
+  <div class="table-card" *ngIf="!isLoading">
+    <div class="table-summary-bar">
+      <span><strong>{{ filteredStocks.length }}</strong> Articles correspondants dans SAP HANA</span>
+    </div>
+
+    <table class="management-table">
+      <thead>
+        <tr>
+          <th style="width: 50px; text-align: center;">Sélection</th>
+          <th>Code Article SAP</th>
+          <th>Description de l'Article</th>
+          <th>Code Entrepôt</th>
+          <th class="text-right">Stock Actuel (SAP)</th>
+          <th style="text-align: center;">Statut Document</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of filteredStocks" [class.row-selected]="item.isCounting">
+          <td style="text-align: center;">
+            <input type="checkbox" [(ngModel)]="item.isCounting" class="sap-checkbox">
+          </td>
+          <td><strong class="sap-code">{{ item.itemCode }}</strong></td>
+          <td>{{ item.itemName }}</td>
+          <td><span class="whs-badge">{{ item.whsCode }}</span></td>
+          <td class="text-right font-bold">{{ item.onHand }} u</td>
+          <td style="text-align: center;">
+            <span class="status-indicator" [class.status-planned]="item.isCounting" [class.status-idle]="!item.isCounting">
+              {{ item.isCounting ? 'Planifié pour IA' : 'En Stock Synchronisé' }}
+            </span>
+          </td>
+        </tr>
+
+        <tr *ngIf="filteredStocks.length === 0">
+          <td colspan="6" class="empty-table-message">
+            Aucun article trouvé pour les critères de filtrage sélectionnés.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

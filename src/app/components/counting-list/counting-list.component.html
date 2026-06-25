@@ -1,0 +1,289 @@
+<div class="menu-container">
+  
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="sidebar-logo">👁️‍🗨️</span>
+      <span class="sidebar-title">OCTOXACT</span>
+    </div>
+    
+    <nav class="sidebar-menu">
+      <a [routerLink]="['/counting-list']" routerLinkActive="active-link" class="menu-item">
+        <span class="menu-icon">📊</span>
+        <span class="menu-text">Vue Globale (KPIs)</span>
+      </a>
+      <a [routerLink]="['/stock-management']" routerLinkActive="active-link" class="menu-item">
+        <span class="menu-icon">📦</span>
+        <span class="menu-text">Gestion des Stocks</span>
+      </a>
+      <a [routerLink]="['/delivery']" routerLinkActive="active-link" class="menu-item">
+        <span class="menu-icon">🚚</span>
+        <span class="menu-text">Gestion des Livraisons</span>
+      </a>
+        <a [routerLink]="['/historique']" routerLinkActive="active-link" class="menu-item">
+          <span class="menu-icon">🕘</span>
+          <span class="menu-text">Liste des Comptages</span>
+        </a>
+    </nav>
+  </aside>
+
+  <div class="main-layout">
+    
+    <header class="app-bar">
+      <div class="brand">
+        <div class="spinner" *ngIf="isRefreshing"></div>
+        <h2>Inventory Control Center</h2>
+      </div>
+      <div class="logout-link" (click)="reinitialiser()">Réinitialiser la console</div>
+      <!-- <div class="upload_image" (click)="telechargerImage()">Télécharger Image</div> -->
+    </header>
+
+    <app-upload-image
+      [visible]="showUploadModal"
+      (close)="closeUploadModal()"
+      (fileSelected)="handleUploadedImage($event)">
+    </app-upload-image>
+
+    <div *ngIf="uploadedFileName" class="upload-note">
+      <div *ngIf="uploadInProgress">Import en cours pour : <strong>{{ uploadedFileName }}</strong> …</div>
+      <div *ngIf="!uploadInProgress">
+        Image importée : <strong>{{ uploadedFileName }}</strong>
+        <span *ngIf="uploadedCount !== null"> — Comptage: <strong>{{ uploadedCount }}</strong></span>
+        <span *ngIf="uploadedConfidence !== null"> — Confiance: <strong>{{ (uploadedConfidence | percent:'1.0-0') }}</strong></span>
+      </div>
+    </div>
+
+    <main class="content">
+
+      <section class="dashboard-grid">
+        
+        <div class="kpi-card-summary">
+          <div class="kpi-box box-total">
+            <h3>Articles Total SAP</h3>
+            <span class="kpi-value">{{ articles.length }}</span>
+          </div>
+          <div class="kpi-box box-anomalies">
+            <h3>Écarts Détectés (IA)</h3>
+            <span class="kpi-value text-danger">{{ getAnomaliesCount() }}</span>
+          </div>
+          <div class="kpi-box box-confidence">
+            <h3>Fiabilité Moyenne</h3>
+            <span class="kpi-value text-success">94.2%</span>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h4>Sessions de Comptage complétées</h4>
+          <div class="chart-wrapper">
+            <canvas baseChart
+              [data]="barChartData"
+              [options]="barChartOptions"
+              [type]="barChartType">
+            </canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h4>Statut Général des Stocks Réels</h4>
+          <div class="chart-wrapper">
+            <canvas baseChart
+              [data]="doughnutChartData"
+              [options]="doughnutChartOptions"
+              [type]="doughnutChartType">
+            </canvas>
+          </div>
+        </div>
+      </section>
+
+      <div class="search-section">
+        <div class="search-box">
+          <input type="text" [(ngModel)]="searchTerm" class="search-input"
+            placeholder="Recherche article, code ou site...">
+        </div>
+        <button class="btn-action btn-ngsign" (click)="actualiser()" [disabled]="isRefreshing">
+          {{ isRefreshing ? 'Connexion SAP Service Layer...' : 'Synchroniser SAP' }}
+        </button>
+      </div>
+
+      <div class="filter-panel">
+        <div class="filter-row">
+          <div class="filter-group">
+            <label>Date de début</label>
+            <input type="date" class="form-control" [(ngModel)]="filterFromDate" />
+          </div>
+          <div class="filter-group">
+            <label>Date de fin</label>
+            <input type="date" class="form-control" [(ngModel)]="filterToDate" />
+          </div>
+          <div class="filter-group">
+            <label>Site</label>
+            <select class="form-control" [(ngModel)]="filterSite">
+              <option value="">Tous</option>
+              <option *ngFor="let site of siteOptions" [value]="site">{{ site }}</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Zone</label>
+            <select class="form-control" [(ngModel)]="filterZone">
+              <option value="">Tous</option>
+              <option *ngFor="let zone of zoneOptions" [value]="zone">{{ zone }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-row">
+          <div class="filter-group">
+            <label>Utilisateur</label>
+            <select class="form-control" [(ngModel)]="filterUser">
+              <option value="">Tous</option>
+              <option *ngFor="let user of userOptions" [value]="user">{{ user }}</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Statut</label>
+            <select class="form-control" [(ngModel)]="filterStatus">
+              <option value="">Tous</option>
+              <option *ngFor="let status of statusOptions" [value]="status">{{ status }}</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Article</label>
+            <input type="text" class="form-control" [(ngModel)]="searchTerm" placeholder="Code ou nom d'article" />
+          </div>
+          <div class="filter-group reset-group">
+            <label>&nbsp;</label>
+            <button type="button" class="btn btn-secondary btn-reset" (click)="resetFilters()">Réinitialiser</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <div class="table-header-title">
+          <h3>Dernières Sessions d'Inventaire Connectées</h3>
+        </div>
+        
+        <table class="sap-table">
+          <thead>
+            <tr>
+              <th>Article / Code SAP</th>
+              <th>Emplacement / Entrepôt</th>
+              <th>Date de comptage</th>
+              <th>Site</th>
+              <th>Zone</th>
+              <th>Utilisateur</th>
+              <th>Physique SAP</th>
+              <th>Comptage Vision IA</th>
+              <th>Écart</th>
+              <th>Taux Confiance</th>
+              <th>Preuve Visuelle</th>
+              <th>Télécharger Image</th>
+              <th>Statut Logique</th>
+              <th>Actions Workflow</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let a of filteredArticles">
+
+              <td>
+                <span class="doc-num">{{ a.itemCode }}</span><br>
+                <small>{{ a.description }}</small>
+              </td>
+
+              <td><strong>{{ a.whsCode }}</strong></td>
+              <td>{{ a.countDate || '—' }}</td>
+              <td>{{ a.site || '—' }}</td>
+              <td>{{ a.zone || '—' }}</td>
+              <td>{{ a.user || '—' }}</td>
+              <td>{{ a.sapStock }} u</td>
+
+              <td class="amount">
+                <span *ngIf="countingItemCode !== a.itemCode">{{ a.octoCount }} u</span>
+                <span *ngIf="countingItemCode === a.itemCode" class="counting-spinner">
+                  ⏳ Comptage...
+                </span>
+              </td>
+
+              <td [ngClass]="getGapClass(a)">
+                {{ formatGap(a) }}
+              </td>
+
+              <td>
+                <span class="confidence-text">
+                  {{ a.status === 'NEW' ? '—' : (a.confidence | percent:'1.0-1') }}
+                </span>
+              </td>
+
+              <td>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <ng-container *ngIf="hasPhoto(a); else noPhoto">
+                    <button class="icon-btn eye-btn" (click)="openImagePreview(a.photoUrl, a.itemCode)" aria-label="Voir la preuve">
+                      👁️
+                    </button>
+                  </ng-container>
+                  <ng-template #noPhoto>
+                    <div class="tooltip-container">
+                      <div class="empty-box" aria-hidden="true"></div>
+                      <div class="tooltip-text">Aucune image disponible pour cet article</div>
+                    </div>
+                  </ng-template>
+                </div>
+              </td>
+
+              <td>
+                <button class="upload-btn" (click)="openUploadModal(a)" [disabled]="countingItemCode !== null" title="Télécharger une image pour cet article">
+                  <span class="upload-icon">⬆</span>
+                  <span class="upload-label">Importer</span>
+                </button>
+              </td>
+
+              <td>
+                <span [class]="'badge ' + getBadgeClass(a.status)">{{ a.status }}</span>
+              </td>
+
+              <td>
+                <div class="bulk-actions">
+                  <button
+                    (click)="updateStatus(a, 'REVIEW')"
+                    class="btn-refresh-small action-review"
+                    title="Envoyer en révision"
+                    [disabled]="a.status === 'NEW'">🔄</button>
+                  <button
+                    (click)="updateStatus(a, 'APPROVED')"
+                    class="btn-refresh-small action-approve"
+                    title="Valider et pousser vers SAP"
+                    [disabled]="a.status === 'NEW'">✔</button>
+                  <button
+                    (click)="updateStatus(a, 'REJECTED')"
+                    class="btn-refresh-small action-reject"
+                    title="Rejeter le comptage"
+                    [disabled]="a.status === 'NEW'">✖</button>
+                </div>
+              </td>
+
+            </tr>
+
+            <tr *ngIf="filteredArticles.length === 0">
+              <td colspan="14" style="text-align: center; color: #888; padding: 30px;">
+                Aucune session d'inventaire trouvée pour cette recherche.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Image preview component (read-only) -->
+      <app-upload-image
+        [visible]="showPreviewModal"
+        [imageUrl]="previewImageUrl"
+        [readonly]="true"
+        (close)="closeImagePreview()">
+      </app-upload-image>
+
+      <!-- Article upload component -->
+      <app-upload-image
+        [visible]="showArticleUploadModal"
+        (close)="closeArticleUploadModal()"
+        (fileSelected)="handleArticleImageUpload($event)">
+      </app-upload-image>
+
+    </main>
+  </div>
+</div>
