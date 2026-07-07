@@ -7,6 +7,8 @@ import { SapService } from '../../services/sap.service';
 import { CountingService } from '../../services/counting.service';
 import { ArticleApiService } from '../../services/article-api.service';
 import { CountHistoryApiService } from '../../services/count-history-api.service';
+import { OctoExacteService } from '../../services/octo-exacte.service';
+import { IdempotenceService } from '../../services/idempotence.service';
 import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration, ChartData, ChartType } from 'chart.js';
 import { RouterLink, RouterLinkActive } from '@angular/router';
@@ -90,28 +92,104 @@ export class CountingListComponent implements OnInit {
     private countingService: CountingService,
     private articleApi: ArticleApiService,
     private countHistoryApi: CountHistoryApiService,
+    private octoExacteService: OctoExacteService,
+    private idempotenceService: IdempotenceService,
     private http: HttpClient
   ) {}
 
   ngOnInit() {
-    this.articleApi.getArticles().subscribe({
-      next: (articles) => {
-        if (articles && articles.length > 0) {
-          this.articles = articles;
-          this.actualiserGraphiqueDoughnut();
-        } else {
-          this.chargerDonneesSap();
-        }
-      },
-      error: () => {
-        this.chargerDonneesSap();
-      }
-    });
+    this.chargerDonneesOctoExacte();
   }
 
   // ==========================================================================
   // LOGIQUE DE DONNÉES & TRAITEMENT METIER
   // ==========================================================================
+
+  chargerDonneesOctoExacte() {
+    this.isRefreshing = true;
+    this.octoExacteService.getAll().subscribe({
+      next: (response: any) => {
+        console.log('OctoExacte API Response:', response);
+        (window as any).__lastOctoExacteResponse = response;
+
+        const octoItems = Array.isArray(response?.value)
+          ? response.value
+          : Array.isArray(response)
+            ? response
+            : [];
+
+        if (!octoItems.length) {
+          console.warn('OctoExacte returned no items or unexpected response shape:', response);
+          this.articles = [];
+          this.isRefreshing = false;
+          this.actualiserGraphiqueDoughnut();
+          return;
+        }
+
+        console.log('First OctoExacte item structure:', octoItems[0]);
+        console.table(octoItems.slice(0, 10));
+
+        this.articles = octoItems.map((item: any): ArticleOctoXact => this.mapOctoExacteItem(item));
+
+        this.isRefreshing = false;
+        this.actualiserGraphiqueDoughnut();
+      },
+      error: (err) => {
+        console.error('Erreur lors du chargement OctoExacte:', err);
+        this.isRefreshing = false;
+      }
+    });
+  }
+
+  mapOctoExacteItem(item: any): ArticleOctoXact {
+    const normalizedStatus = (item?.U_Status as 'NEW' | 'REVIEW' | 'APPROVED' | 'REJECTED' | undefined) ?? 'NEW';
+    
+    // Générer ou récupérer un U_CountID unique si absent
+    const countId = item?.U_CountID ?? this.idempotenceService.generateCountId(item?.Code ?? 'UNKNOWN');
+
+    return {
+      Code: item?.Code,
+      Name: item?.Name ?? null,
+      DocEntry: item?.DocEntry,
+      Canceled: item?.Canceled,
+      Object: item?.Object,
+      LogInst: item?.LogInst,
+      UserSign: item?.UserSign,
+      Transfered: item?.Transfered,
+      CreateDate: item?.CreateDate,
+      CreateTime: item?.CreateTime,
+      UpdateDate: item?.UpdateDate,
+      UpdateTime: item?.UpdateTime,
+      DataSource: item?.DataSource,
+      NaturalPer: item?.NaturalPer,
+      DPPStatus: item?.DPPStatus,
+      U_CountID: countId,
+      U_Site: item?.U_Site ?? '',
+      U_Zone: item?.U_Zone ?? '',
+      U_WarehouseCode: item?.U_WarehouseCode ?? '',
+      U_Status: normalizedStatus,
+      U_ValidationDate: item?.U_ValidationDate,
+      U_ValidatedBy: item?.U_ValidatedBy ?? null,
+      U_CreatedAt: item?.U_CreatedAt,
+      U_RejectionReason: item?.U_RejectionReason ?? null,
+      U_Quantity: item?.U_Quantity ?? 0,
+      U_SAPDocNum: item?.U_SAPDocNum ?? null,
+      photoUrl: 'assets/img/placeholder.png',
+      confidence: null,
+      confidenceRate: null,
+      itemCode: item?.Code,
+      description: item?.Name || '',
+      whsCode: item?.U_WarehouseCode || '',
+      sapStock: Number(item?.U_Quantity ?? 0),
+      octoCount: 0,
+      countDate: item?.U_CreatedAt || '',
+      site: item?.U_Site || '',
+      zone: item?.U_Zone || '',
+      warehouse: item?.U_WarehouseCode || '',
+      user: item?.U_ValidatedBy || '',
+      status: normalizedStatus
+    };
+  }
 
   chargerDonneesSap() {
     this.isRefreshing = true;
@@ -138,7 +216,9 @@ export class CountingListComponent implements OnInit {
         console.table(sapItems.slice(0, 10));
 
         const existingByCode = this.articles.reduce((map, article) => {
-          map[article.itemCode] = article;
+          if (article.itemCode) {
+            map[article.itemCode] = article;
+          }
           return map;
         }, {} as Record<string, ArticleOctoXact>);
 
@@ -198,7 +278,9 @@ export class CountingListComponent implements OnInit {
     if (!file) return;
 
     article.photoUrl = URL.createObjectURL(file);
-    this.countingItemCode = article.itemCode;
+    if (article.itemCode) {
+      this.countingItemCode = article.itemCode;
+    }
 
     this.countingService.countPipes(file).subscribe({
       next: (data) => {
@@ -248,8 +330,8 @@ export class CountingListComponent implements OnInit {
     return this.articles.filter((article) => {
       const matchesSearch =
         this.searchTerm.trim().length === 0 ||
-        article.itemCode.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-        article.description.toLowerCase().includes(this.searchTerm.toLowerCase());
+        (article.itemCode && article.itemCode.toLowerCase().includes(this.searchTerm.toLowerCase())) ||
+        (article.description && article.description.toLowerCase().includes(this.searchTerm.toLowerCase()));
 
       const matchesSite = !this.filterSite || article.site === this.filterSite;
       const matchesZone = !this.filterZone || article.zone === this.filterZone;
@@ -293,7 +375,9 @@ export class CountingListComponent implements OnInit {
     if (article.status === 'NEW') {
       return null;
     }
-    return article.sapStock - article.octoCount;
+    const sapStock = article.sapStock ?? 0;
+    const octoCount = article.octoCount ?? 0;
+    return sapStock - octoCount;
   }
 
   formatGap(article: ArticleOctoXact): string {
@@ -311,7 +395,7 @@ export class CountingListComponent implements OnInit {
     return gap < 0 ? 'gap-alert' : 'gap-success';
   }
 
-  getBadgeClass(status: string): string {
+  getBadgeClass(status?: string | null): string {
     switch (status) {
       case 'NEW': return 'badge-new';
       case 'REVIEW': return 'badge-review';
@@ -357,12 +441,20 @@ export class CountingListComponent implements OnInit {
   }
 
   private persistArticleAfterIaCount(article: ArticleOctoXact, file: File): void {
+    this.persistArticleToOctoExacte(article, {
+      U_Status: 'REVIEW',
+      U_ValidationDate: new Date().toISOString(),
+      U_ValidatedBy: article.user ?? 'OctoXact',
+      U_CreatedAt: article.countDate ?? this.todayCountDate(),
+      U_Quantity: article.octoCount ?? article.sapStock ?? article.U_Quantity ?? 0
+    });
+
     this.articleApi.updateArticle(article).subscribe({
       next: () => {
         this.countingItemCode = null;
         this.uploadInProgress = false;
         this.closeArticleUploadModal();
-        this.saveHistoryEntry(article.itemCode, article.description, article.octoCount, article.confidence);
+        this.saveHistoryEntry(article.itemCode ?? null, article.description ?? null, article.octoCount ?? null, article.confidence);
         this.actualiserGraphiqueDoughnut();
       },
       error: (err: any) => {
@@ -370,12 +462,12 @@ export class CountingListComponent implements OnInit {
         this.countingItemCode = null;
         this.uploadInProgress = false;
         this.closeArticleUploadModal();
-        this.saveHistoryEntry(article.itemCode, article.description, article.octoCount, article.confidence);
+        this.saveHistoryEntry(article.itemCode ?? null, article.description ?? null, article.octoCount ?? null, article.confidence);
         this.actualiserGraphiqueDoughnut();
       }
     });
 
-    this.articleApi.uploadImage(article.itemCode, file).subscribe({
+    this.articleApi.uploadImage(article.itemCode ?? '', file).subscribe({
       next: (uploadResponse) => {
         article.photoUrl = uploadResponse.url;
         this.articleApi.updateArticle(article).subscribe({
@@ -389,17 +481,73 @@ export class CountingListComponent implements OnInit {
     });
   }
 
-  updateStatus(article: ArticleOctoXact, newStatus: 'REVIEW' | 'APPROVED' | 'REJECTED') {
-    article.status = newStatus;
-    this.articleApi.updateArticle(article).subscribe({
+  private persistArticleToOctoExacte(article: ArticleOctoXact, overrides: Partial<ArticleOctoXact> = {}) {
+    const countId = article.U_CountID ?? this.idempotenceService.generateCountId(article.itemCode ?? 'UNKNOWN');
+    
+    // Vérifier l'idempotence : si ce comptage a déjà été envoyé
+    if (this.idempotenceService.isDuplicate(countId)) {
+      console.warn(`⚠️ Comptage dupliqué détecté: ${countId} a déjà été synchronisé avec SAP`);
+      alert(`⚠️ Ce comptage a déjà été enregistré. Idempotence: ${countId}`);
+      return;
+    }
+
+    const payload: Partial<ArticleOctoXact> = {
+      Code: article.itemCode ?? article.Code,
+      Name: article.description ?? article.Name,
+      U_CountID: countId,  // Stocker l'identifiant unique
+      U_Site: article.site ?? article.U_Site ?? '',
+      U_Zone: article.zone ?? article.U_Zone ?? '',
+      U_WarehouseCode: article.whsCode ?? article.U_WarehouseCode ?? '',
+      U_Status: overrides.U_Status ?? article.status ?? 'NEW',
+      U_ValidationDate: overrides.U_ValidationDate ?? article.U_ValidationDate ?? new Date().toISOString(),
+      U_ValidatedBy: overrides.U_ValidatedBy ?? article.user ?? article.U_ValidatedBy ?? '',
+      U_CreatedAt: overrides.U_CreatedAt ?? article.countDate ?? article.U_CreatedAt ?? this.todayCountDate(),
+      U_Quantity: overrides.U_Quantity ?? article.sapStock ?? article.U_Quantity ?? 0,
+      U_SAPDocNum: overrides.U_SAPDocNum ?? article.U_SAPDocNum ?? null,
+      U_RejectionReason: overrides.U_RejectionReason ?? article.U_RejectionReason ?? null
+    };
+
+    const code = article.itemCode ?? article.Code;
+    if (!code) {
+      console.warn('Cannot persist article to SAP because no item code is available.', article);
+      return;
+    }
+
+    // Ajouter à la queue avec idempotence
+    this.idempotenceService.addCountingToQueue({
+      countId,
+      itemCode: code,
+      count: article.octoCount ?? 0,
+      confidence: article.confidence ?? null,
+      timestamp: new Date().toISOString()
+    });
+
+    // Persister vers SAP
+    this.octoExacteService.updateByCode(code, payload).subscribe({
       next: () => {
-        this.actualiserGraphiqueDoughnut();
+        console.log(`✅ OctoExacte record ${code} synced to SAP.`);
+        // Marquer comme envoyé avec succès
+        this.idempotenceService.markAsSent(countId);
+        this.chargerDonneesOctoExacte();
       },
       error: (err) => {
-        console.error('Failed to persist status update', err);
-        this.actualiserGraphiqueDoughnut();
+        console.error('❌ Failed to persist article to SAP octoexacte.', err);
+        // Marquer comme échoué pour renvoi ultérieur
+        this.idempotenceService.markAsFailed(countId, err.message, 0);
       }
     });
+  }
+
+  updateStatus(article: ArticleOctoXact, newStatus: 'REVIEW' | 'APPROVED' | 'REJECTED') {
+    article.status = newStatus;
+    this.persistArticleToOctoExacte(article, {
+      U_Status: newStatus,
+      U_ValidationDate: new Date().toISOString(),
+      U_ValidatedBy: article.user ?? 'OctoXact',
+      U_CreatedAt: article.countDate ?? article.U_CreatedAt ?? this.todayCountDate(),
+      U_Quantity: article.sapStock ?? article.U_Quantity ?? 0
+    });
+    this.actualiserGraphiqueDoughnut();
   }
 
   getAnomaliesCount(): number {
@@ -407,7 +555,75 @@ export class CountingListComponent implements OnInit {
   }
 
   actualiser() {
-    this.chargerDonneesSap();
+    this.chargerDonneesOctoExacte();
+  }
+
+  // ==========================================================================
+  // CRUD OPERATIONS FOR SAP OCTOEXACTE
+  // ==========================================================================
+
+  createOctoExacteRecord(data: Partial<ArticleOctoXact>) {
+    this.octoExacteService.create(data).subscribe({
+      next: (response) => {
+        console.log('OctoExacte record created successfully:', response);
+        this.chargerDonneesOctoExacte();
+      },
+      error: (err) => {
+        console.error('Error creating OctoExacte record:', err);
+      }
+    });
+  }
+
+  updateOctoExacteRecord(docEntry: number, data: Partial<ArticleOctoXact>) {
+    this.octoExacteService.update(docEntry, data).subscribe({
+      next: (response) => {
+        console.log('OctoExacte record updated successfully:', response);
+        this.chargerDonneesOctoExacte();
+      },
+      error: (err) => {
+        console.error('Error updating OctoExacte record:', err);
+      }
+    });
+  }
+
+  updateOctoExacteByCode(code: string, data: Partial<ArticleOctoXact>) {
+    this.octoExacteService.updateByCode(code, data).subscribe({
+      next: (response) => {
+        console.log('OctoExacte record updated by code successfully:', response);
+        this.chargerDonneesOctoExacte();
+      },
+      error: (err) => {
+        console.error('Error updating OctoExacte record by code:', err);
+      }
+    });
+  }
+
+  deleteOctoExacteRecord(docEntry: number) {
+    if (confirm('Are you sure you want to delete this record?')) {
+      this.octoExacteService.delete(docEntry).subscribe({
+        next: () => {
+          console.log('OctoExacte record deleted successfully');
+          this.chargerDonneesOctoExacte();
+        },
+        error: (err) => {
+          console.error('Error deleting OctoExacte record:', err);
+        }
+      });
+    }
+  }
+
+  deleteOctoExacteByCode(code: string) {
+    if (confirm('Are you sure you want to delete this record?')) {
+      this.octoExacteService.deleteByCode(code).subscribe({
+        next: () => {
+          console.log('OctoExacte record deleted by code successfully');
+          this.chargerDonneesOctoExacte();
+        },
+        error: (err) => {
+          console.error('Error deleting OctoExacte record by code:', err);
+        }
+      });
+    }
   }
 
   toutEnvoyer() {
@@ -416,9 +632,35 @@ export class CountingListComponent implements OnInit {
 
   reinitialiser() {
     this.searchTerm = '';
-    this.articleApi.clearArticles().subscribe({
-      next: () => this.chargerDonneesSap(),
-      error: () => this.chargerDonneesSap()
+    this.chargerDonneesOctoExacte();
+    this.afficherStatsQueue();
+  }
+
+  private afficherStatsQueue(): void {
+    const stats = this.idempotenceService.getQueueStats();
+    if (stats.total > 0) {
+      console.log(`📊 Queue stats - Total: ${stats.total}, Pending: ${stats.pending}, Failed: ${stats.failed}, Sent: ${stats.sent}`);
+    }
+  }
+
+  /**
+   * Renvoi manuel des comptages en attente (mode offline)
+   */
+  renvoyerComptagesOffline(): void {
+    const pending = this.idempotenceService.getPendingCountings();
+    if (pending.length === 0) {
+      alert('Aucun comptage en attente de renvoi.');
+      return;
+    }
+
+    console.log(`📤 Tentative de renvoi de ${pending.length} comptage(s) en attente...`);
+    pending.forEach(record => {
+      // Récupérer l'article correspondant
+      const article = this.articles.find(a => a.itemCode === record.itemCode);
+      if (article) {
+        article.U_CountID = record.countId;
+        this.persistArticleToOctoExacte(article);
+      }
     });
   }
 
@@ -478,8 +720,8 @@ export class CountingListComponent implements OnInit {
     });
   }
 
-  openImagePreview(url: string | null, alt?: string) {
-    this.previewImageUrl = url;
+  openImagePreview(url: string | null | undefined, alt?: string | null | undefined) {
+    this.previewImageUrl = url ?? null;
     this.previewImageAlt = alt ?? '';
     this.showPreviewModal = true;
   }
@@ -494,10 +736,10 @@ export class CountingListComponent implements OnInit {
     if (!this.currentArticleForUpload) return;
 
     const article = this.currentArticleForUpload;
-    this.countingItemCode = article.itemCode;
+    this.countingItemCode = article.itemCode ?? null;
     this.uploadInProgress = true;
 
-    this.countingService.countPipes(file, article.itemCode).subscribe({
+    this.countingService.countPipes(file, article.itemCode ?? undefined).subscribe({
       next: (data: any) => {
         const count = this.extractIaCount(data);
         const confidence = this.extractIaConfidence(data);
@@ -513,15 +755,15 @@ export class CountingListComponent implements OnInit {
     });
   }
 
-  private saveHistoryEntry(itemCode: string | null, description: string | null, count: number | null, confidence: number | null) {
-    if (!itemCode || count === null) {
+  private saveHistoryEntry(itemCode: string | null, description: string | null, count: number | null | undefined, confidence: number | null | undefined) {
+    if (!itemCode || count === null || count === undefined) {
       return;
     }
 
     this.countHistoryApi.saveEntry({
       itemCode,
       description: description ?? '',
-      count,
+      count: count,
       confidence: confidence ?? null
     }).subscribe({
       next: () => {

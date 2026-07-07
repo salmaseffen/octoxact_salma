@@ -13,9 +13,9 @@ import { CommonModule } from '@angular/common';
 })
 export class LoginComponent {
   loginData = {
-    CompanyDB: 'SMTT_TEST', 
+    CompanyDB: 'TEST_BMT', 
     UserName: 'manager',
-    Password: ''
+    Password: 'S@PB1Admin'
   };
 
   constructor(private sapService: SapService, private router: Router) {}

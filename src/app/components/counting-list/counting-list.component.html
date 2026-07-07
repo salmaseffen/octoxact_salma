@@ -183,16 +183,16 @@
             <tr *ngFor="let a of filteredArticles">
 
               <td>
-                <span class="doc-num">{{ a.itemCode }}</span><br>
-                <small>{{ a.description }}</small>
+                <span class="doc-num">{{ a.Code || a.itemCode }}</span><br>
+                <small>{{ a.Name || a.description }}</small>
               </td>
 
-              <td><strong>{{ a.whsCode }}</strong></td>
-              <td>{{ a.countDate || '—' }}</td>
-              <td>{{ a.site || '—' }}</td>
-              <td>{{ a.zone || '—' }}</td>
-              <td>{{ a.user || '—' }}</td>
-              <td>{{ a.sapStock }} u</td>
+              <td><strong>{{ a.U_WarehouseCode || a.whsCode }}</strong></td>
+              <td>{{ a.U_CreatedAt || a.countDate || '—' }}</td>
+              <td>{{ a.U_Site || a.site || '—' }}</td>
+              <td>{{ a.U_Zone || a.zone || '—' }}</td>
+              <td>{{ a.U_ValidatedBy || a.user || '—' }}</td>
+              <td>{{ a.U_Quantity || a.sapStock }} u</td>
 
               <td class="amount">
                 <span *ngIf="countingItemCode !== a.itemCode">{{ a.octoCount }} u</span>

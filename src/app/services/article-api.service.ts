@@ -41,7 +41,8 @@ export class ArticleApiService {
   }
 
   updateArticle(article: ArticleOctoXact): Observable<any> {
-    return this.http.put(`${this.baseUrl}/${encodeURIComponent(article.itemCode)}`, article);
+    const itemCode = article.itemCode ?? article.Code ?? '';
+    return this.http.put(`${this.baseUrl}/${encodeURIComponent(itemCode)}`, article);
   }
 
   uploadImage(itemCode: string, file: File): Observable<{ success: boolean; url: string }> {
